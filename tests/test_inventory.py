@@ -30,3 +30,16 @@ def test_unknown_isbn():
 
 def test_search():
     assert [b.author for b in make().search("Pride")] == ["Jane Austen"]
+
+
+def test_authors_returns_sorted_unique():
+    inv = Inventory()
+    inv.add(Book("1", "Book A", "Zebra", 100, 1))
+    inv.add(Book("2", "Book B", "Alice", 100, 1))
+    inv.add(Book("3", "Book C", "Alice", 100, 1))
+    assert inv.authors() == ["Alice", "Zebra"]
+
+
+def test_authors_empty_inventory():
+    inv = Inventory()
+    assert inv.authors() == []

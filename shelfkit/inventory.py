@@ -26,5 +26,9 @@ class Inventory:
         """Books whose title contains the query."""
         return [b for b in self._books.values() if query in b.title]
 
+    def authors(self) -> list[str]:
+        """Return a sorted list of unique author names in stock."""
+        return sorted({b.author for b in self._books.values()})
+
     def __len__(self) -> int:
         return len(self._books)
