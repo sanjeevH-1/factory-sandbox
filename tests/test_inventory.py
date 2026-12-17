@@ -30,3 +30,32 @@ def test_unknown_isbn():
 
 def test_search():
     assert [b.author for b in make().search("Pride")] == ["Jane Austen"]
+
+
+def test_top_by_stock_basic():
+    inv = make()
+    top = inv.top_by_stock(1)
+    assert len(top) == 1
+    assert top[0].title == "The Odyssey"
+
+
+def test_top_by_stock_ties_and_exceeding_n():
+    inv = Inventory()
+    inv.add(Book("1", "B Book", "Author", 100, 5))
+    inv.add(Book("2", "A Book", "Author", 100, 5))
+    inv.add(Book("3", "C Book", "Author", 100, 2))
+    
+    top = inv.top_by_stock(5)
+    # Should return all 3, with ties in stock (5) broken by title A-Z ("A Book", then "B Book")
+    assert len(top) == 3
+    assert top[0].title == "A Book"
+    assert top[1].title == "B Book"
+    assert top[2].title == "C Book"
+
+
+def test_top_by_stock_invalid_n():
+    inv = make()
+    with pytest.raises(ValueError):
+        inv.top_by_stock(0)
+    with pytest.raises(ValueError):
+        inv.top_by_stock(-1)
