@@ -26,5 +26,15 @@ class Inventory:
         """Books whose title contains the query."""
         return [b for b in self._books.values() if query in b.title]
 
+    def top_by_stock(self, n: int) -> list[Book]:
+        """The n books with the most stock, highest first; ties broken by title A-Z."""
+        if n < 1:
+            raise ValueError("n must be at least 1")
+        sorted_books = sorted(
+            self._books.values(),
+            key=lambda b: (-b.stock, b.title)
+        )
+        return sorted_books[:n]
+
     def __len__(self) -> int:
         return len(self._books)
