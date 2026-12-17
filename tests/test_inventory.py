@@ -30,3 +30,15 @@ def test_unknown_isbn():
 
 def test_search():
     assert [b.author for b in make().search("Pride")] == ["Jane Austen"]
+
+
+def test_count_by_author():
+    inv = make()
+    inv.add(Book("9780140449143", "Iliad", "Homer", 1499, 3))
+    assert inv.count_by_author("Homer") == 7
+    assert inv.count_by_author("Jane Austen") == 2
+
+
+def test_count_by_author_zero():
+    inv = make()
+    assert inv.count_by_author("Unknown Author") == 0

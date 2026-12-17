@@ -26,5 +26,9 @@ class Inventory:
         """Books whose title contains the query."""
         return [b for b in self._books.values() if query in b.title]
 
+    def count_by_author(self, author: str) -> int:
+        """Return the total number of stock copies by the given author."""
+        return sum(b.stock for b in self._books.values() if b.author == author)
+
     def __len__(self) -> int:
         return len(self._books)
