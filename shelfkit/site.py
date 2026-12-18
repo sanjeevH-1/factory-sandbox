@@ -52,7 +52,7 @@ def render_card(book: Book) -> str:
 
 def render_page(inventory: Inventory, shop_name: str = SHOP_NAME) -> str:
     """The whole shop page as an HTML document."""
-    books = inventory.books()
+    books = sorted(inventory.books(), key=lambda b: (b.price, b.title))
     cards = "".join(render_card(b) for b in books) or '<p class="empty">No books yet.</p>'
     name = escape(shop_name)
     logo = name.replace("&amp;", "<b>&amp;</b>")
