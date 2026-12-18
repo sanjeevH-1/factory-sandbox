@@ -26,11 +26,15 @@ CSS = """
 .hero{padding:28px 22px 6px}.hero h1{margin:0;font:600 clamp(24px,4vw,34px)/1.15 Georgia,serif}.hero p{margin:6px 0 0;color:#a6a3b5}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;padding:18px 22px 28px}
 .book{display:flex;flex-direction:column;background:#13121a;border:1px solid #24222e;border-radius:14px;overflow:hidden;position:relative}
+.book.sold-out{opacity:.55}
 .cover{aspect-ratio:4/3;display:flex;align-items:flex-end;padding:14px;font:600 17px/1.2 Georgia,serif;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
 .title{font-weight:600;line-height:1.3}.author{color:#a6a3b5;font-size:13.5px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
 .price{font-weight:700;color:#f5b971}.stock{color:#7d7a8c;font-size:12.5px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;margin-top:4px;width:fit-content}
+.badge.low{background:rgba(245,185,113,.15);color:#f5b971;border:1px solid rgba(245,185,113,.3)}
+.badge.out{background:rgba(239,68,68,.15);color:#ef4444;border:1px solid rgba(239,68,68,.3)}
 .add{border:0;border-radius:999px;background:#f5b971;color:#1b1406;font-weight:700;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
 .add:disabled{background:#2c2a37;color:#7d7a8c;cursor:not-allowed}
 .cart{position:fixed;right:16px;top:64px;width:min(320px,calc(100vw - 32px));background:#15141c;border:1px solid #2c2a37;border-radius:14px;padding:14px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -45,7 +49,7 @@ const q=document.getElementById('search'),books=[...document.querySelectorAll('.
 q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();books.forEach(b=>{b.hidden=!!t&&!b.textContent.toLowerCase().includes(t)})});
 const box=document.getElementById('cart'),btn=document.getElementById('cart-btn');
 btn.addEventListener('click',()=>box.classList.toggle('open'));
-function money(c){return '\\u20ac'+(c/100).toFixed(2)}
+function money(c){return '\u20ac'+(c/100).toFixed(2)}
 function draw(){btn.querySelector('span').textContent=cart.length;
  box.querySelector('ul').innerHTML=cart.length?cart.map(b=>'<li><span>'+b.title+'</span><span>'+money(b.price)+'</span></li>').join(''):'<li>Your cart is empty</li>';
  box.querySelector('.total').textContent='Total '+money(cart.reduce((s,b)=>s+b.price,0))}
@@ -69,15 +73,25 @@ def render_card(book: Book) -> str:
     """One book as an <article class="book"> card."""
     a, b = cover_colors(book.isbn)
     sold_out = book.stock == 0
+    article_class = "book sold-out" if sold_out else "book"
     button = ('<button class="add" disabled>Unavailable</button>' if sold_out
               else '<button class="add">Add to cart</button>')
+    
+    if book.stock == 0:
+        badge = '<span class="badge out">Sold out</span>'
+    elif 1 <= book.stock <= 3:
+        badge = f'<span class="badge low">Only {book.stock} left</span>'
+    else:
+        badge = ""
+
     return (
-        f'<article class="book" data-isbn="{escape(book.isbn)}" data-author="{escape(book.author)}" '
+        f'<article class="{article_class}" data-isbn="{escape(book.isbn)}" data-author="{escape(book.author)}" '
         f'data-price="{book.price}" data-stock="{book.stock}">'
         f'<div class="cover" style="background:linear-gradient(150deg,{a},{b})">{escape(book.title)}</div>'
         f'<div class="info"><div class="title">{escape(book.title)}</div>'
         f'<div class="author">{escape(book.author)}</div>'
         f'<div class="stock">{book.stock} in stock</div>'
+        f'{badge}'
         f'<div class="row"><span class="price">{money(book.price)}</span>{button}</div></div>'
         "</article>"
     )

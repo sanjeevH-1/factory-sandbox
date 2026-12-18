@@ -47,3 +47,23 @@ def test_money():
 
 def test_empty_shop():
     assert "No books yet." in render_page(Inventory())
+
+
+def test_stock_badges():
+    inv = Inventory()
+    inv.add(Book("1", "Out", "A", 100, 0))
+    inv.add(Book("2", "Low", "B", 100, 2))
+    inv.add(Book("3", "Plenty", "C", 100, 5))
+    html = render_page(inv)
+    assert '<span class="badge out">Sold out</span>' in html
+    assert '<span class="badge low">Only 2 left</span>' in html
+    assert 'badge' not in html[html.find('data-isbn="3"'):]
+
+
+def test_sold_out_card_class():
+    inv = Inventory()
+    inv.add(Book("1", "Out", "A", 100, 0))
+    inv.add(Book("2", "Normal", "B", 100, 5))
+    html = render_page(inv)
+    assert '<article class="book sold-out" data-isbn="1"' in html
+    assert '<article class="book" data-isbn="2"' in html
