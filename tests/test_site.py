@@ -47,3 +47,9 @@ def test_money():
 
 def test_empty_shop():
     assert "No books yet." in render_page(Inventory())
+
+
+def test_page_keeps_base_look_and_script():
+    from shelfkit.theme import BASE_CSS, BASE_JS
+    html = render_page(sample_inventory())
+    assert BASE_CSS.strip()[:60] in html and "getElementById('search')" in html and BASE_JS.strip()[:60] in html

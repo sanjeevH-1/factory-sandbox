@@ -14,6 +14,7 @@ Pure Python 3.12, standard library only. No network, no files, no new dependenci
 - `shelfkit/text.py`: small text helpers
 - `shelfkit/catalog.py`: the demo shop's books (`sample_inventory()`)
 - `shelfkit/site.py`: the shop page, `render_page(inventory) -> str` (cards via `render_card(book)`)
+- `shelfkit/theme.py`: the page's base CSS and search/cart script (`BASE_CSS`, `BASE_JS`)
 - `tests/`: pytest tests, one file per module
 
 ## Rules
@@ -29,3 +30,7 @@ Pure Python 3.12, standard library only. No network, no files, no new dependenci
 10. Keep the page's markup hooks: `header.top`, `#search`, `#cart-btn`, `main.grid`,
     `<article class="book" data-isbn data-author data-price data-stock>` with `.cover .title .byline .price .stock button.add`,
     and `footer.foot`. You may add classes and elements; do not rename or remove these.
+11. Put CSS and JS for a new feature in `EXTRA_CSS` / `EXTRA_JS` in `shelfkit/site.py`. Do not edit
+    `shelfkit/theme.py` unless the issue asks to change the base look.
+12. When you change a file, keep everything in it that the issue does not ask you to change, including
+    existing tests. Never delete a test to make the suite pass.
