@@ -34,3 +34,5 @@ Pure Python 3.12, standard library only. No network, no files, no new dependenci
     `shelfkit/theme.py` unless the issue asks to change the base look.
 12. When you change a file, keep everything in it that the issue does not ask you to change, including
     existing tests. Never delete a test to make the suite pass.
+13. Keep f-strings simple: build joins, loops and conditionals in a variable first, then put only
+    the variable inside the f-string. Avoid backslashes in Python source where you can.

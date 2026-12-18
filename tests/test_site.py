@@ -7,7 +7,7 @@ from shelfkit.site import money, render_page
 
 
 def isbns(html: str) -> list[str]:
-    return re.findall(r'<article class="[^"]*\bbook\b[^"]*" data-isbn="([^"]+)"', html)
+    return re.findall(r'<article class="(?:[^"]* )?book(?: [^"]*)?" data-isbn="([^"]+)"', html)
 
 
 def test_every_book_appears_once():
