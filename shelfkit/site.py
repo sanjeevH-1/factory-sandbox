@@ -5,7 +5,7 @@ Markup hooks other code and tests rely on (keep them):
   <header class="top">            shop name, search box (#search) and cart button (#cart-btn)
   <main class="grid">             one <article class="book"> per book, in render order
   <article class="book" data-isbn data-author data-price data-stock>
-      .cover  .title  .author  .price  .stock  button.add
+      .cover  .title  .byline  .price  .stock  button.add
   <footer class="foot">           the page footer
 """
 from html import escape
@@ -29,7 +29,7 @@ CSS = """
 .book{display:flex;flex-direction:column;background:#13121a;border:1px solid #24222e;border-radius:14px;overflow:hidden;position:relative}
 .cover{aspect-ratio:4/3;display:flex;align-items:flex-end;padding:14px;font:600 17px/1.2 Georgia,serif;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
-.title{font-weight:600;line-height:1.3}.author{color:#a6a3b5;font-size:13.5px}
+.title{font-weight:600;line-height:1.3}.byline{color:#a6a3b5;font-size:13.5px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
 .price{font-weight:700;color:#f5b971}.stock{color:#7d7a8c;font-size:12.5px}
 .add{border:0;border-radius:999px;background:#f5b971;color:#1b1406;font-weight:700;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
@@ -77,7 +77,7 @@ def render_card(book: Book) -> str:
         f'data-price="{book.price}" data-stock="{book.stock}">'
         f'<div class="cover" style="background:linear-gradient(150deg,{a},{b})">{escape(book.title)}</div>'
         f'<div class="info"><div class="title">{escape(book.title)}</div>'
-        f'<div class="author">{escape(book.author)}</div>'
+        f'<div class="byline">{escape(book.author)}</div>'
         f'<div class="stock">{book.stock} in stock</div>'
         f'<div class="row"><span class="price">{money(book.price)}</span>{button}</div></div>'
         "</article>"

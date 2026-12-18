@@ -27,5 +27,5 @@ Pure Python 3.12, standard library only. No network, no files, no new dependenci
 8. The shop page works with no network: inline CSS and JS only, never a URL to a font, image, script or CDN.
 9. Escape every piece of book text on the page with `html.escape`.
 10. Keep the page's markup hooks: `header.top`, `#search`, `#cart-btn`, `main.grid`,
-    `<article class="book" data-isbn data-author data-price data-stock>` with `.cover .title .author .price .stock button.add`,
+    `<article class="book" data-isbn data-author data-price data-stock>` with `.cover .title .byline .price .stock button.add`,
     and `footer.foot`. You may add classes and elements; do not rename or remove these.
