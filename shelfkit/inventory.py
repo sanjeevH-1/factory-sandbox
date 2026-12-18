@@ -26,5 +26,9 @@ class Inventory:
         """Books whose title contains the query."""
         return [b for b in self._books.values() if query in b.title]
 
+    def books(self) -> list[Book]:
+        """All books, in the order they were first added."""
+        return list(self._books.values())
+
     def __len__(self) -> int:
         return len(self._books)
