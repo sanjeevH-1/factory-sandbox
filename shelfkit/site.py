@@ -25,6 +25,7 @@ CSS = """
 #cart-btn span{display:inline-block;min-width:20px;margin-left:6px;border-radius:999px;background:#f5b971;color:#1b1406;font-weight:700;font-size:12px;text-align:center}
 .hero{padding:28px 22px 6px}.hero h1{margin:0;font:600 clamp(24px,4vw,34px)/1.15 Georgia,serif}.hero p{margin:6px 0 0;color:#a6a3b5}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;padding:18px 22px 28px}
+[hidden]{display:none!important}
 .book{display:flex;flex-direction:column;background:#13121a;border:1px solid #24222e;border-radius:14px;overflow:hidden;position:relative}
 .cover{aspect-ratio:4/3;display:flex;align-items:flex-end;padding:14px;font:600 17px/1.2 Georgia,serif;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
