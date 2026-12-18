@@ -56,17 +56,22 @@ def render_page(inventory: Inventory, shop_name: str = SHOP_NAME) -> str:
     cards = "".join(render_card(b) for b in books) or '<p class="empty">No books yet.</p>'
     name = escape(shop_name)
     logo = name.replace("&amp;", "<b>&amp;</b>")
-    return (
+    head = (
         '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>{name}</title><style>{BASE_CSS}{EXTRA_CSS}</style></head><body>"
+        f'<title>{name}</title><style>{BASE_CSS}{EXTRA_CSS}</style></head><body>'
+    )
+    top = (
         f'<header class="top"><div class="logo">{logo}</div>'
         '<input id="search" type="search" placeholder="Search books or authors" aria-label="Search">'
         '<button id="cart-btn" type="button">Cart<span>0</span></button></header>'
         '<div class="cart" id="cart"><ul></ul><div class="total"></div></div>'
-        '<section class="hero"><h1>Books worth staying in for.</h1>'
-        "<p>An independent shop, picked by people who read.</p></section>"
-        f'<main class="grid">{cards}</main>'
-        f'<footer class="foot">{name} · a demo shop for the software factory</footer>'
-        f"<script>{BASE_JS}{EXTRA_JS}</script></body></html>"
     )
+    hero = (
+        '<section class="hero"><h1>Books worth staying in for.</h1>'
+        '<p>An independent shop, picked by people who read.</p></section>'
+    )
+    grid = f'<main class="grid">{cards}</main>'
+    foot = f'<footer class="foot">{name} · a demo shop for the software factory</footer>'
+    script = f'<script>{BASE_JS}{EXTRA_JS}</script>'
+    return head + top + hero + grid + foot + script + '</body></html>'
