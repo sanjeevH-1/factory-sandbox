@@ -7,7 +7,7 @@ from shelfkit.site import money, render_page
 
 
 def isbns(html: str) -> list[str]:
-    return re.findall(r'<article class="(?:[^"]* )?book(?: [^"]*)?" data-isbn="([^"]+)"', html)
+    return re.findall(r'<article class="(?:[^" ]* )?book(?: [^"]*)?" data-isbn="([^"]+)"', html)
 
 
 def test_every_book_appears_once():
@@ -53,3 +53,21 @@ def test_page_keeps_base_look_and_script():
     from shelfkit.theme import BASE_CSS, BASE_JS
     html = render_page(sample_inventory())
     assert BASE_CSS.strip()[:60] in html and "getElementById('search')" in html and BASE_JS.strip()[:60] in html
+
+
+def test_render_page_sorts_by_price_then_title():
+    inv = Inventory()
+    inv.add(Book("1", "Zebra", "A", 1000, 1))
+    inv.add(Book("2", "Apple", "A", 500, 1))
+    inv.add(Book("3", "Banana", "A", 500, 1))
+    html = render_page(inv)
+    rendered_isbns = isbns(html)
+    assert rendered_isbns == ["2", "3", "1"]
+
+
+def test_inventory_order_unchanged_by_render_page():
+    inv = Inventory()
+    inv.add(Book("1", "Zebra", "A", 1000, 1))
+    inv.add(Book("2", "Apple", "A", 500, 1))
+    render_page(inv)
+    assert [b.isbn for b in inv.books()] == ["1", "2"]
