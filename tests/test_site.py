@@ -7,7 +7,7 @@ from shelfkit.site import money, render_page
 
 
 def isbns(html: str) -> list[str]:
-    return re.findall(r'<article class="(?:[^"]* )?book(?: [^"]*)?" data-isbn="([^"]+)"', html)
+    return re.findall(r'<article class="(?:[^" ]* )?book(?: [^"]*)?" data-isbn="([^"]+)"', html)
 
 
 def test_every_book_appears_once():
@@ -53,3 +53,18 @@ def test_page_keeps_base_look_and_script():
     from shelfkit.theme import BASE_CSS, BASE_JS
     html = render_page(sample_inventory())
     assert BASE_CSS.strip()[:60] in html and "getElementById('search')" in html and BASE_JS.strip()[:60] in html
+
+
+def test_detail_view_script_hooks():
+    html = render_page(sample_inventory())
+    assert "modal" in html
+    assert "data-isbn" in html
+
+
+def test_detail_view_includes_book_details():
+    inv = Inventory()
+    inv.add(Book("1234567890123", "Wonderful Book", "Jane Doe", 1234, 5))
+    html = render_page(inv)
+    assert "Wonderful Book" in html
+    assert "Jane Doe" in html
+    assert "1234567890123" in html
