@@ -17,8 +17,43 @@ from shelfkit.theme import BASE_CSS, BASE_JS
 SHOP_NAME = "Shelf & Co."
 
 # Styles and scripts for new features go here (the base look lives in shelfkit/theme.py).
-EXTRA_CSS = ""
-EXTRA_JS = ""
+EXTRA_CSS = """
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10;padding:22px}
+.modal.open{display:flex}
+.modal-content{background:#15141c;border:1px solid #2c2a37;border-radius:14px;padding:22px;width:min(440px,100%);position:relative;display:flex;flex-direction:column;gap:12px}
+.modal-content .close{position:absolute;top:12px;right:14px;background:none;border:0;color:#a6a3b5;font-size:20px;cursor:pointer}
+.modal-content .isbn{color:#7d7a8c;font-size:13px}
+"""
+EXTRA_JS = """
+const modal=document.createElement('div');modal.className='modal';
+modal.innerHTML='<div class="modal-content"><button class="close">&times;</button><div class="cover"></div><div class="title"></div><div class="byline"></div><div class="isbn"></div><div class="stock"></div><div class="row"><span class="price"></span><button class="add">Add to cart</button></div></div>';
+document.body.appendChild(modal);
+const mClose=modal.querySelector('.close'),mCover=modal.querySelector('.cover'),mTitle=modal.querySelector('.title'),mByline=modal.querySelector('.byline'),mIsbn=modal.querySelector('.isbn'),mStock=modal.querySelector('.stock'),mPrice=modal.querySelector('.price'),mAdd=modal.querySelector('.add');
+mClose.addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
+books.forEach(b=>{
+  b.addEventListener('click',e=>{
+    if(e.target.closest('button'))return;
+    mCover.style.background=b.querySelector('.cover').style.background;
+    mCover.textContent=b.querySelector('.cover').textContent;
+    mTitle.textContent=b.querySelector('.title').textContent;
+    mByline.textContent=b.querySelector('.byline').textContent;
+    mIsbn.textContent='ISBN: '+b.dataset.isbn;
+    mStock.textContent=b.querySelector('.stock').textContent;
+    mPrice.textContent=b.querySelector('.price').textContent;
+    const stock=parseInt(b.dataset.stock,10);
+    if(stock===0){mAdd.disabled=true;mAdd.textContent='Unavailable';}else{mAdd.disabled=false;mAdd.textContent='Add to cart';}
+    mAdd.onclick=()=>{
+      if(stock>0){
+        cart.push({title:mTitle.textContent,price:+b.dataset.price});
+        draw();
+        box.classList.add('open');
+      }
+    };
+    modal.classList.add('open');
+  });
+});
+"""
 
 
 def money(cents: int) -> str:
@@ -36,7 +71,8 @@ def render_card(book: Book) -> str:
     """One book as an <article class="book"> card."""
     a, b = cover_colors(book.isbn)
     sold_out = book.stock == 0
-    button = ('<button class="add" disabled>Unavailable</button>' if sold_out
+    button = ('<button class="add" disabled>Unavailable</button>'
+              if sold_out
               else '<button class="add">Add to cart</button>')
     return (
         f'<article class="book" data-isbn="{escape(book.isbn)}" data-author="{escape(book.author)}" '
